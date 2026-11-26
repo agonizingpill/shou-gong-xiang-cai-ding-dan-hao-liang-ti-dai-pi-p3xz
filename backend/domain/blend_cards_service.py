@@ -16,3 +16,13 @@ def allocate(conn, user, data):
 def close_weighing(conn, user, data):
     from domain.incense_rules import finish
     return finish(conn,data.code)
+
+
+def recheck_estimate(conn, user, data):
+    from domain.incense_rules import recheck_estimate
+    return recheck_estimate(conn,user,data)
+
+
+def recheck(conn, user, data):
+    from domain.incense_rules import recheck
+    return recheck(conn,user,data)

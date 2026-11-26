@@ -10,3 +10,8 @@ class ReceiveLot(BaseModel):
     declaration: list | dict
     moisture: FiniteFloat
     batch_grams: int
+
+class RetestMoisture(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+    moisture: FiniteFloat

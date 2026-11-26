@@ -11,6 +11,8 @@ powder_lots = Table('powder_lots', metadata,
     Column('moisture', Float, nullable=False),
     Column('batch_grams', Integer, nullable=False),
     Column('reserved_grams', Integer, nullable=False),
+    # 每次复测含水入账时递增，供复查判断耗量凭证是否早于复测。
+    Column('moisture_version', Integer, nullable=False, server_default='0'),
     CheckConstraint('moisture between 4 and 20'),
     CheckConstraint('reserved_grams between 0 and batch_grams'),
     CheckConstraint('batch_grams >= 0'),

@@ -13,4 +13,10 @@ def receive_lot(conn, user, data):
     labels = label_set(data.declaration)
     need(data.scent in {'WOOD','PAPER'} and 4<=data.moisture<=20 and 1<=data.batch_grams<=20000,
          '核对粉料批香型、测试含水和实物余量')
-    return insert(conn,powder_lots,**(data.model_dump() | {'declaration':sorted(labels),'reserved_grams':0}))
+    return insert(conn,powder_lots,**(data.model_dump() | {'declaration':sorted(labels),'reserved_grams':0,
+                                                          'moisture_version':0}))
+
+
+def retest_moisture(conn, user, data):
+    from domain.incense_rules import retest_moisture
+    return retest_moisture(conn,data)

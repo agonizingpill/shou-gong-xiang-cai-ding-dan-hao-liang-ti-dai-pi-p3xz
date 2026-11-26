@@ -6,7 +6,7 @@ from core.db import transaction
 from core.records import scan
 from domain import powder_lots_service as service
 from domain.powder_lots_model import powder_lots
-from domain.powder_lots_schemas import ReceiveLot
+from domain.powder_lots_schemas import ReceiveLot, RetestMoisture
 
 router = APIRouter()
 
@@ -22,4 +22,13 @@ def receive_lot(data: ReceiveLot, user=Depends(actor)):
     with transaction() as conn:
         output = service.receive_lot(conn, user, data)
         record(conn, user, 'powder_lots.receive_lot')
+        return output
+
+
+@router.post('/powder_lots/retest-moisture')
+def retest_moisture(data: RetestMoisture, user=Depends(actor)):
+    allow(user, ('reviewer',))
+    with transaction() as conn:
+        output = service.retest_moisture(conn, user, data)
+        record(conn, user, 'powder_lots.retest_moisture')
         return output

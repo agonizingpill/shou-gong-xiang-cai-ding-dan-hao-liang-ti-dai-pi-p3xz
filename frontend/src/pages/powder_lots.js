@@ -35,6 +35,10 @@
     {
       "name": "reserved_grams",
       "label": "已保留 g"
+    },
+    {
+      "name": "moisture_version",
+      "label": "复测次数"
     }
   ],
   "layout": "split",
@@ -91,6 +95,30 @@
         "reviewer"
       ],
       "success": "已写入"
+    },
+    {
+      "name": "retest_moisture",
+      "label": "复测含水入账",
+      "path": "/powder_lots/retest-moisture",
+      "fields": [
+        {
+          "name": "code",
+          "label": "粉料批号",
+          "kind": "text",
+          "initial": "LT-A2"
+        },
+        {
+          "name": "moisture",
+          "label": "复测含水百分比",
+          "kind": "float",
+          "initial": 12
+        }
+      ],
+      "help": "以其为参考批或用料批的未核销领料单暂停扣料，原占料照留，待按最新含水重算。",
+      "roles": [
+        "reviewer"
+      ],
+      "success": "已入账"
     }
   ]
 };

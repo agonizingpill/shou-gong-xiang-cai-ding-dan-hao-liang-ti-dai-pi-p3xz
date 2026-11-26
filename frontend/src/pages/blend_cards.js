@@ -35,6 +35,14 @@
     {
       "name": "state",
       "label": "制单状态"
+    },
+    {
+      "name": "review_state",
+      "label": "复查状态"
+    },
+    {
+      "name": "review_reason",
+      "label": "拦下原因"
     }
   ],
   "layout": "flip",
@@ -91,11 +99,54 @@
           "initial": "BC-024"
         }
       ],
-      "help": "核销后减实物库存和已保留克数，不能重复扣料。",
+      "help": "核销后减实物库存和已保留克数，不能重复扣料。复查中的制单会暂停扣料。",
       "roles": [
         "reviewer"
       ],
       "success": "已写入"
+    },
+    {
+      "name": "recheck_estimate",
+      "label": "按最新含水重算",
+      "path": "/blend_cards/recheck-estimate",
+      "fields": [
+        {
+          "name": "code",
+          "label": "复查中制单号",
+          "kind": "text",
+          "initial": "BC-024"
+        }
+      ],
+      "help": "以参考批最新含水率让模型重算领料克数；任务完成后到下方提交复查结果。",
+      "roles": [
+        "operator",
+        "reviewer"
+      ],
+      "success": "已写入"
+    },
+    {
+      "name": "recheck",
+      "label": "提交复查结果",
+      "path": "/blend_cards/recheck",
+      "fields": [
+        {
+          "name": "code",
+          "label": "复查中制单号",
+          "kind": "text",
+          "initial": "BC-024"
+        },
+        {
+          "name": "token",
+          "label": "后台模型任务号",
+          "kind": "token",
+          "initial": ""
+        }
+      ],
+      "help": "克数不变且用料批符合原替料规则才放行；含水再次更新时旧结果失效。",
+      "roles": [
+        "reviewer"
+      ],
+      "success": "已放行"
     }
   ]
 };

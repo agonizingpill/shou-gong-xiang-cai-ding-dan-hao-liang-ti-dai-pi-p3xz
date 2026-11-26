@@ -15,7 +15,8 @@ def estimate_loss(conn, user, data):
     need(order['state'] in {'待耗量','待配料'},'冻结或已制单订单无法重估')
     need(compatible(order,lot),'参考批香型或标签说明不同')
     return submit(user,{'order_ref':order['code'],'target':order['grams'],'scent':order['scent'],
-                        'dryer':order['dryer'],'lot':lot['code'],'moisture':lot['moisture']})
+                        'dryer':order['dryer'],'lot':lot['code'],'moisture':lot['moisture'],
+                        'moisture_version':int(lot['moisture_version'])})
 
 
 def file_loss(conn, user, data):
@@ -23,7 +24,9 @@ def file_loss(conn, user, data):
     calc,model = run['input'],run['result']
     order = get(conn,scent_orders,calc['order_ref'],lock=True)
     need(order['state'] in {'待耗量','待配料'},'订单状态不允许归档耗量')
+    # 凭证固化估算当时所凭含水与复测版本，复测入账后凭证即失效，须重新估算。
     entry = insert(conn,loss_sheets,code=data.code,order_ref=order['code'],primary_lot=calc['lot'],
-                   need_g=model['need_g'],loss_g=model['loss_g'],features=model)
+                   need_g=model['need_g'],loss_g=model['loss_g'],features=model,
+                   moisture=float(calc['moisture']),moisture_version=int(calc['moisture_version']))
     update(conn,scent_orders,order['code'],state='待配料')
     return entry
